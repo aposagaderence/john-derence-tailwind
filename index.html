@@ -3,8 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width">
     <title>Derence Event Organizer</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script>
+        console.log("GSAP version:", gsap.version);
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
         @custom-variant dark (&:where(.dark, .dark *));
@@ -23,11 +27,11 @@
             }
 
             .btn-primary {
-                @apply bg-black text-white p-3 rounded-[20px] transition-colors duration-300 ease-in-out hover:bg-yellow-500 dark:bg-slate-700 dark:hover:bg-slate-600;
+                @apply bg-black text-white p-3 rounded-[20px] hover:bg-yellow-500 dark:bg-slate-700 dark:hover:bg-slate-600;
             }
 
             .btn-secondary {
-                @apply bg-orange-500 text-white p-3 rounded-[20px] transition-colors duration-300 ease-in-out hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-700;
+                @apply bg-orange-500 text-white p-3 rounded-[20px] hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-700;
             }
 
             .card-primary {
@@ -43,7 +47,6 @@
 
 <body class="bg-primary text-primary text-center border-25 border-orange-500 min-h-screen p-4">
 
-    <!-- Theme Toggle Controls -->
     <div class="flex justify-center gap-4 my-5">
         <button id="switch" class="btn-secondary">
             SWITCH
@@ -51,35 +54,61 @@
         <button id="toggledark" class="btn-primary">
             Toggledark
         </button>
+        <button id="replay" class="btn-secondary">
+            Replay Animation
+        </button>
     </div>
 
-    <h1 class="text-3xl font-bold border-12 border-orange-500 inline-block p-2 my-4">~~DERENCE EVENT ORGANIZER~~</h1>
+   <div class="flex items-center justify-center gap-4 my-4">
+    
+   <img src="c:\Users\lab1\Downloads\image.png" 
+     alt="Party Setup Left" 
+     class="w-30 h-24 sm:w-50 sm:h-50 object-cover  border-6 border-orange-700 rounded-full">
+   
+    <h1 class="text-3xl font-bold border-12 border-orange-500 inline-block p-2">
+        JOHN DERRENCE C. APOSAGA
+    </h1>
+
+    
+    <img src="c:\Users\lab1\Downloads\1000_F_82016624_rVO1GoTzKWe8z27cCymFniDMs7Y0R9P8-removebg-preview.png" 
+         alt="Party Setup Right" 
+       class="w-30 h-24 sm:w-50 sm:h-50 object-cover  border-6 border-orange-700 rounded-full">
+</div>
+    
+    <nav class="flex justify-center my-2">
+        <ul class="flex gap-5 list-none max-[600px]:flex-col border-2 border-orange-700 p-3 rounded-lg">
+            <li><a href="#projects" class="hover:text-red-500">projects</a></li>
+            <li><a href="#services" class="hover:text-red-300">Services</a></li>
+            <li><a href="#contact" class="hover:text-red-200">contact me</a></li>
+        </ul>
+    </nav>
 
     <header class="text-center py-4">
         <div class="inline-block bg-orange-400 text-black border-2 border-black font-black p-1">
             LET'S GET THIS PARTY STARTED 
         </div>
 
-        <h1 class="text-3xl font-extrabold text-orange-500 my-2">
-            Party Planning & Decorating Services 
-        </h1>
-        <p class="text-sm font-semibold text-secondary my-3">
-            FB: Derence Event Organizer | X: @DerenceEvents | IG: @DerenceEvents
+        <h2 class="text-3xl font-extrabold text-orange-500 my-2">
+            DERENCE EVENT ORGANIZER Party Planning & Decorating Services 
+        </h2>
+        
+        <img src="c:\Users\lab1\Downloads\476351887_924578206459241_7289089003090169958_n-1.jpg" 
+             alt="Party Setup" 
+             class="w-full h-auto max-h-[350px] object-cover rounded-lg border-6 border-orange-400 my-4 shadow-sm">
+
+        <p class="text-center text-sm font-bold text-lg leading-relaxed uppercase">
+            GOOD SERVICES  |  GREATE PRODUCTS  |  FUN INVIRONMENT  |   NICE STAFFS
         </p>
     </header>
 
-    <!-- Main Layout -->
     <main class="flex flex-col gap-6 p-[30px] mx-auto max-w-4xl text-left">
         
-        <!-- 1. Services Card -->
         <section id="services" class="card-secondary">
             <h2 class="text-2xl font-bold max-[768px]:text-[32px] max-[768px]:text-blue-500 mb-3 text-center">
-                Our Services
+                Our Services are the best
             </h2>
 
-        
-           
-            <ul class="space-y-2 text-sm">
+            <ul class="space-y-2 text-sm text-center">
                 <li>
                     <strong class="font-semibold">• Full Event Planning:</strong> 
                     End-to-end management, budgets & timelines.
@@ -103,31 +132,33 @@
             </ul>
         </section>
 
-        <!-- Navigation Menu -->
-        <nav class="flex justify-center my-2">
-            <ul class="flex gap-5 list-none max-[600px]:flex-col border-2 border-orange-700 p-3 rounded-lg">
-                <li><a href="#events" class="hover:text-red-500">Past Events</a></li>
-                <li><a href="#services" class="hover:text-red-300">Services</a></li>
-                <li><a href="#contact" class="hover:text-red-200">Book Event</a></li>
-            </ul>
-        </nav>
-
-        <!-- 2. Featured Events Card (Wider Image) -->
-        <section id="events" class="card-primary">
+        <section id="projects" class="card-secondary">
             <h2 class="text-3xl font-extrabold max-[768px]:text-[32px] max-[768px]:text-blue-500 mb-4 text-center">
-                FEATURED EVENTS
+                OUR PROJECTS
+            </h2>
+
+            <ul class="space-y-2 text-sm text-center">
+                <li>
+                    <strong class="font-semibold ">Our main goal is to give entertainment and give life for the party Serving good quality services.</strong>
+                </li>
+                
+            </ul>
+       
+
+       
+            <h2 class="text-center font-bold text-lg leading-relaxed uppercase">
+                feature events
             </h2>
 
             <img src="c:\Users\lab1\Downloads\kids-birthday-party-planning-guide-hero.B2NhShkQ_1NAqR3.webp" 
                  alt="Party Setup" 
-                 class="w-full h-auto max-h-[350px] object-cover rounded-lg border-2 border-black my-4 shadow-sm">
+                 class="w-full h-auto max-h-[350px] object-cover rounded-lg border-7 border-orange-400 my-4 shadow-sm">
 
             <p class="text-center font-bold text-lg leading-relaxed uppercase">
                 Weddings • 18th Birthdays / Debut Parties • Corporate Galas • Grand Openings • Kids' Themed Birthday Parties • Baby Showers • Anniversary Celebrations • Holiday Parties
             </p>
         </section>
 
-        <!-- 3. Event Booking Form Card -->
         <section id="contact" class="card-primary">
             <h2 class="text-2xl font-bold max-[768px]:text-[32px] max-[768px]:text-blue-500 mb-4 text-center">
                 Book Your Event With Us!
@@ -148,17 +179,62 @@
             </form>
         </section>
 
+          <footer
+          class="text-3xl font-bold border-25 border-orange-500  py-10 px-20 my-4 text-center bg-primary text-primary">
+           (FEEL FREE TO CONTACT US)
+ <p class="text-center font-bold text-lg leading-relaxed uppercase">
+               Contact number:091234376  | FB: Derence Event Organizer  |  X: @DerenceEvents  | 
+            </p>
+
+
+    
+          </footer>
+
     </main>
 
     <script src="script.js"></script>
     <script>
         const toggleDarkButton = document.querySelector('#toggledark');
+        const replayButton = document.querySelector('#replay');
+
+    
+      
         const html = document.querySelector('html');
 
         toggleDarkButton.addEventListener('click', function(){
             html.classList.toggle('dark');
+
+            gsap.from(toggleDarkButton, {
+                y: -20, opacity: 0, duration: 0.8, rotation: -360
+            });
         });
+
+            
+        const tl = gsap.timeline({ defaults: { duration: 0.7, ease: "bounce.out" } });
+        tl.from("h1", { y: -60, opacity: 0, duration: 0.5 })
+         .from("div", { y: -60, opacity: 0, duration: 0.5 })
+          
+          .from("nav", { y: -60, opacity: 0, duration: 0.5 })
+          .from("header", { y: -60, opacity: 0, duration: 0.5 })
+          .from("main section", { y: -60, opacity: 0, duration: 0.5 })
+          .from("footer", { y: -60, opacity: 0, duration: 0.5 });
+          
+        replayButton.addEventListener('click', function() {
+            tl.restart();
+            gsap.from(replayButton, {
+                y: -20, opacity: 0, duration: 0.8, rotation: -360
+            });
+        });
+
+         
+
     </script>
+
+     
+
 </body>
+
+
+
 
 </html>
