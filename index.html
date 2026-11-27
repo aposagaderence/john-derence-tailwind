@@ -1,15 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="en" class="dark">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Derence Event Organizer</title>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
-    <script>
-        console.log("GSAP version:", gsap.version);
-    </script>
+
+    <!-- GSAP Core -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+
+    <!-- GSAP ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
     <style type="text/tailwindcss">
         @custom-variant dark (&:where(.dark, .dark *));
 
@@ -42,199 +48,390 @@
                 @apply border-2 border-black p-5 bg-orange-200 dark:border-slate-800 dark:bg-slate-800 rounded-lg shadow-md;
             }
         }
+
+        .reveal {
+            will-change: transform, opacity;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
     </style>
 </head>
 
-<body class="bg-primary text-primary text-center border-25 border-orange-500 min-h-screen p-4">
+<body class="bg-primary text-primary text-center border-12 border-orange-500 min-h-screen p-4">
 
-    <div class="flex justify-center gap-4 my-5">
+    <!-- SCROLL PROGRESS BAR -->
+    <div
+        id="progressBar"
+        class="fixed top-0 left-0 h-1 w-full origin-left bg-yellow-300 z-50"
+    ></div>
+
+    <!-- BUTTONS -->
+    <div class="top-controls flex justify-center gap-4 my-5 flex-wrap">
+
         <button id="switch" class="btn-secondary">
             SWITCH
         </button>
+
         <button id="toggledark" class="btn-primary">
-            Toggledark
+            Toggle Dark
         </button>
+
         <button id="replay" class="btn-secondary">
             Replay Animation
         </button>
+
     </div>
 
-   <div class="flex items-center justify-center gap-4 my-4">
-    
-   <img src="c:\Users\lab1\Downloads\image.png" 
-     alt="Party Setup Left" 
-     class="w-30 h-24 sm:w-50 sm:h-50 object-cover  border-6 border-orange-700 rounded-full">
-   
-    <h1 class="text-3xl font-bold border-12 border-orange-500 inline-block p-2">
-        JOHN DERRENCE C. APOSAGA
-    </h1>
+    <!-- PROFILE HEADING -->
+    <div class="profile-heading flex items-center justify-center gap-4 my-4 flex-wrap">
 
-    
-    <img src="c:\Users\lab1\Downloads\1000_F_82016624_rVO1GoTzKWe8z27cCymFniDMs7Y0R9P8-removebg-preview.png" 
-         alt="Party Setup Right" 
-       class="w-30 h-24 sm:w-50 sm:h-50 object-cover  border-6 border-orange-700 rounded-full">
-</div>
-    
+        <img
+            src="c:\Users\lab1\Downloads\image.png"
+            alt="Party Setup Left"
+            class="w-30 h-24 sm:w-50 sm:h-50 object-cover border-6 border-orange-700 rounded-full"
+        >
+
+        <h1 class="text-3xl font-bold border-12 border-orange-500 inline-block p-2">
+            JOHN DERRENCE C. APOSAGA
+        </h1>
+
+        <img
+            src="c:\Users\lab1\Downloads\1000_F_82016624_rVO1GoTzKWe8z27cCymFniDMs7Y0R9P8-removebg-preview.png"
+            alt="Party Setup Right"
+            class="w-30 h-24 sm:w-50 sm:h-50 object-cover border-6 border-orange-700 rounded-full"
+        >
+
+    </div>
+
+    <!-- NAVIGATION -->
     <nav class="flex justify-center my-2">
         <ul class="flex gap-5 list-none max-[600px]:flex-col border-2 border-orange-700 p-3 rounded-lg">
-            <li><a href="#projects" class="hover:text-red-500">projects</a></li>
-            <li><a href="#services" class="hover:text-red-300">Services</a></li>
-            <li><a href="#contact" class="hover:text-red-200">contact me</a></li>
+
+            <li>
+                <a href="#projects" class="hover:text-red-500">(PROJECTS)</a>
+            </li>
+
+            <li>
+                <a href="#services" class="hover:text-red-300">(SERVICES)</a>
+            </li>
+
+            <li>
+                <a href="#contact" class="hover:text-red-200">(CONTACT US)</a>
+            </li>
+
         </ul>
     </nav>
 
-    <header class="text-center py-4">
+    <!-- HERO SECTION -->
+    <header class="hero-section text-center py-4">
+
         <div class="inline-block bg-orange-400 text-black border-2 border-black font-black p-1">
-            LET'S GET THIS PARTY STARTED 
+            LET'S GET THIS PARTY STARTED
         </div>
 
         <h2 class="text-3xl font-extrabold text-orange-500 my-2">
-            DERENCE EVENT ORGANIZER Party Planning & Decorating Services 
+            DERENCE EVENT ORGANIZER Party Planning & Decorating Services
         </h2>
-        
-        <img src="c:\Users\lab1\Downloads\476351887_924578206459241_7289089003090169958_n-1.jpg" 
-             alt="Party Setup" 
-             class="w-full h-auto max-h-[350px] object-cover rounded-lg border-6 border-orange-400 my-4 shadow-sm">
 
-        <p class="text-center text-sm font-bold text-lg leading-relaxed uppercase">
-            GOOD SERVICES  |  GREATE PRODUCTS  |  FUN INVIRONMENT  |   NICE STAFFS
+        <img
+            src="https://weezevent.com/wp-content/uploads/2019/01/12145054/organiser-soiree-1000x585.jpg"
+            alt="Party Setup"
+            class="w-full h-auto max-h-[350px] object-cover rounded-lg border-6 border-orange-400 my-4 shadow-sm"
+        >
+
+        <p class="text-center text-lg font-bold leading-relaxed uppercase">
+            GOOD SERVICES | GREAT PRODUCTS | FUN ENVIRONMENT | NICE STAFF
         </p>
+
     </header>
 
+    <!-- MAIN CONTENT -->
     <main class="flex flex-col gap-6 p-[30px] mx-auto max-w-4xl text-left">
+
         
-        <section id="services" class="card-secondary">
-            <h2 class="text-2xl font-bold max-[768px]:text-[32px] max-[768px]:text-blue-500 mb-3 text-center">
-                Our Services are the best
-            </h2>
 
-            <ul class="space-y-2 text-sm text-center">
-                <li>
-                    <strong class="font-semibold">• Full Event Planning:</strong> 
-                    End-to-end management, budgets & timelines.
-                </li>
-                <li>
-                    <strong class="font-semibold">• Theme Styling & Floral Decor:</strong> 
-                    Custom visuals, backdrops & arrangements.
-                </li>
-                <li>
-                    <strong class="font-semibold">• Venue Coordination:</strong> 
-                    Sourcing, layouts & on-site logistics.
-                </li>
-                <li>
-                    <strong class="font-semibold">• Catering Management:</strong> 
-                    Menu curation, tastings & service oversight.
-                </li>
-                <li>
-                    <strong class="font-semibold">• Host & Entertainment:</strong> 
-                    Professional MCs, DJs, live bands & stage acts.
-                </li>
-            </ul>
-        </section>
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="card-secondary reveal">
 
-        <section id="projects" class="card-secondary">
             <h2 class="text-3xl font-extrabold max-[768px]:text-[32px] max-[768px]:text-blue-500 mb-4 text-center">
                 OUR PROJECTS
             </h2>
 
             <ul class="space-y-2 text-sm text-center">
                 <li>
-                    <strong class="font-semibold ">Our main goal is to give entertainment and give life for the party Serving good quality services.</strong>
+                    <strong>
+                        Our main goal is to give entertainment and give life to the party by serving good-quality services.
+                    </strong>
                 </li>
-                
             </ul>
-       
 
-       
-            <h2 class="text-center font-bold text-lg leading-relaxed uppercase">
-                feature events
+            <h2 class="text-center font-bold text-lg leading-relaxed uppercase mt-4">
+                Feature Events
             </h2>
 
-            <img src="c:\Users\lab1\Downloads\kids-birthday-party-planning-guide-hero.B2NhShkQ_1NAqR3.webp" 
-                 alt="Party Setup" 
-                 class="w-full h-auto max-h-[350px] object-cover rounded-lg border-7 border-orange-400 my-4 shadow-sm">
+            <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCZ86LqRTgENH1vpAXqPeTyO97LHVXuYH6bsAxvCar7A&s=10"
+                alt="Kids Birthday Party Setup"
+                class="w-full h-auto max-h-[350px] object-cover rounded-lg border-7 border-orange-400 my-4 shadow-sm"
+            >
 
             <p class="text-center font-bold text-lg leading-relaxed uppercase">
-                Weddings • 18th Birthdays / Debut Parties • Corporate Galas • Grand Openings • Kids' Themed Birthday Parties • Baby Showers • Anniversary Celebrations • Holiday Parties
+                Weddings • 18th Birthdays / Debut Parties • Corporate Galas •
+                Grand Openings • Kids' Themed Birthday Parties • Baby Showers •
+                Anniversary Celebrations • Holiday Parties
             </p>
+
         </section>
 
-        <section id="contact" class="card-primary">
+
+        <!-- SERVICES SECTION -->
+<section id="services" class="card-secondary reveal">
+
+    <h2 class="text-2xl font-bold max-[768px]:text-[32px] max-[768px]:text-blue-500 mb-3 text-center">
+        Our Services are the best
+    </h2>
+
+    <ul class="space-y-2 text-sm text-center">
+        <li>
+            <strong class="font-semibold">• Full Event Planning:</strong>
+            End-to-end management, budgets & timelines.
+        </li>
+
+        <li>
+            <strong class="font-semibold">• Theme Styling & Floral Decor:</strong>
+            Custom visuals, backdrops & arrangements.
+        </li>
+
+        <li>
+            <strong class="font-semibold">• Venue Coordination:</strong>
+            Sourcing, layouts & on-site logistics.
+        </li>
+
+        <li>
+            <strong class="font-semibold">• Catering Management:</strong>
+            Menu curation, tastings & service oversight.
+        </li>
+
+        <li>
+            <strong class="font-semibold">• Host & Entertainment:</strong>
+            Professional MCs, DJs, live bands & stage acts.
+        </li>
+    </ul>
+
+    <img
+            src="c:\Users\lab1\Downloads\1633517321275.jfif"
+            alt="Event Services"
+            class="w-full h-auto max-h-[350px] object-cover rounded-lg border-7 border-orange-400 my-4 shadow-sm"
+        >
+
+</section>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    ScrollTrigger.create({
+        trigger: "#services",
+        start: "top top",
+        endTrigger: "footer",
+        end: "bottom bottom",
+        pin: true,
+        pinSpacing: true,
+        markers: false
+    });
+</script>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="card-primary reveal">
+
             <h2 class="text-2xl font-bold max-[768px]:text-[32px] max-[768px]:text-blue-500 mb-4 text-center">
                 Book Your Event With Us!
             </h2>
+
             <form action="#" class="flex flex-col gap-4">
-                <label for="name" class="font-medium">Name</label>
-                <input id="name" name="name" type="text" required class="border border-gray-400 p-2 text-black dark:text-white bg-white dark:bg-slate-800 rounded">
-                
-                <label for="email" class="font-medium">Email</label>
-                <input id="email" name="email" type="email" required class="border border-gray-400 p-2 text-black dark:text-white bg-white dark:bg-slate-800 rounded">
-                
-                <label for="message" class="font-medium">Event Details & Target Date</label>
-                <textarea id="message" name="message" rows="5" placeholder="Tell us about your event..." required class="border border-gray-400 p-2 text-black dark:text-white bg-white dark:bg-slate-800 rounded"></textarea>
-                
+
+                <label for="name" class="font-medium">
+                    Name
+                </label>
+
+                <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    class="border border-gray-400 p-2 text-black dark:text-white bg-white dark:bg-slate-800 rounded"
+                >
+
+                <label for="email" class="font-medium">
+                    Email
+                </label>
+
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    class="border border-gray-400 p-2 text-black dark:text-white bg-white dark:bg-slate-800 rounded"
+                >
+
+                <label for="message" class="font-medium">
+                    Event Details & Target Date
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Tell us about your event..."
+                    required
+                    class="border border-gray-400 p-2 text-black dark:text-white bg-white dark:bg-slate-800 rounded"
+                ></textarea>
+
                 <button type="submit" class="btn-primary mt-2">
-                    Send 
+                    Send
                 </button>
+
             </form>
+
         </section>
 
-          <footer
-          class="text-3xl font-bold border-25 border-orange-500  py-10 px-20 my-4 text-center bg-primary text-primary">
-           (FEEL FREE TO CONTACT US)
- <p class="text-center font-bold text-lg leading-relaxed uppercase">
-               Contact number:091234376  | FB: Derence Event Organizer  |  X: @DerenceEvents  | 
+        <!-- FOOTER -->
+        <footer class="reveal text-3xl font-bold border-25 border-orange-500 py-10 px-5 sm:px-20 my-4 text-center bg-primary text-primary">
+
+            (FEEL FREE TO CONTACT US)
+
+            <p class="text-center font-bold text-lg leading-relaxed uppercase mt-4">
+                Contact number: 091234376 |
+                FB: Derence Event Organizer |
+                X: @DerenceEvents
             </p>
 
-
-    
-          </footer>
+        </footer>
 
     </main>
 
+    <!-- EXISTING JAVASCRIPT FILE -->
     <script src="script.js"></script>
+
+    <!-- GSAP ANIMATIONS -->
     <script>
-        const toggleDarkButton = document.querySelector('#toggledark');
-        const replayButton = document.querySelector('#replay');
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
 
-    
-      
-        const html = document.querySelector('html');
+        // DARK MODE TOGGLE
+        const toggleDarkButton = document.querySelector("#toggledark");
+        const replayButton = document.querySelector("#replay");
+        const html = document.querySelector("html");
 
-        toggleDarkButton.addEventListener('click', function(){
-            html.classList.toggle('dark');
+        toggleDarkButton.addEventListener("click", function () {
+            html.classList.toggle("dark");
 
-            gsap.from(toggleDarkButton, {
-                y: -20, opacity: 0, duration: 0.8, rotation: -360
+            gsap.fromTo(
+                toggleDarkButton,
+                {
+                    y: -20,
+                    opacity: 0,
+                    rotation: -180
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    rotation: 0,
+                    duration: 0.6,
+                    ease: "power2.out"
+                }
+            );
+        });
+
+        // INITIAL PAGE-LOAD ANIMATION
+        const tl = gsap.timeline({
+            defaults: {
+                duration: 0.7,
+                ease: "bounce.out"
+            }
+        });
+
+        tl.from(".top-controls", {
+            y: -40,
+            opacity: 0,
+            duration: 0.5
+        })
+        .from(".profile-heading", {
+            y: -50,
+            opacity: 0,
+            duration: 0.6
+        })
+        .from("nav", {
+            y: -40,
+            opacity: 0,
+            duration: 0.5
+        })
+        .from(".hero-section", {
+            y: -40,
+            opacity: 0,
+            duration: 0.5
+        });
+
+        // SCROLL REVEAL ANIMATION
+        const reveals = gsap.utils.toArray(".reveal");
+
+        reveals.forEach(function (sec) {
+            gsap.from(sec, {
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out",
+
+                scrollTrigger: {
+                    trigger: sec,
+                    start: "top 80%",
+                    markers: true,
+                    toggleActions: "play none none reverse"
+                }
             });
         });
 
-            
-        const tl = gsap.timeline({ defaults: { duration: 0.7, ease: "bounce.out" } });
-        tl.from("h1", { y: -60, opacity: 0, duration: 0.5 })
-         .from("div", { y: -60, opacity: 0, duration: 0.5 })
-          
-          .from("nav", { y: -60, opacity: 0, duration: 0.5 })
-          .from("header", { y: -60, opacity: 0, duration: 0.5 })
-          .from("main section", { y: -60, opacity: 0, duration: 0.5 })
-          .from("footer", { y: -60, opacity: 0, duration: 0.5 });
-          
-        replayButton.addEventListener('click', function() {
+
+        // SCROLL PROGRESS BAR
+        gsap.set("#progressBar", {
+            scaleX: 0,
+            transformOrigin: "left center"
+        });
+
+        gsap.to("#progressBar", {
+            scaleX: 1,
+            ease: "none",
+
+            scrollTrigger: {
+                trigger: document.documentElement,
+                start: "top top",
+                end: "max",
+                scrub: true
+            }
+        });
+
+        // REPLAY BUTTON
+        replayButton.addEventListener("click", function () {
             tl.restart();
-            gsap.from(replayButton, {
-                y: -20, opacity: 0, duration: 0.8, rotation: -360
-            });
+
+            gsap.fromTo(
+                replayButton,
+                {
+                    y: -20,
+                    opacity: 0,
+                    rotation: -180
+                },
+                {
+                    y: 0,
+                    opacity: 1,
+                    rotation: 0,
+                    duration: 0.6,
+                    ease: "power2.out"
+                }
+            );
         });
-
-         
-
     </script>
 
-     
-
 </body>
-
-
-
-
 </html>
